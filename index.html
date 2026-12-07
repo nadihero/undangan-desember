@@ -1,0 +1,2524 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Undangan Pernikahan</title>
+    <script src="./vendor/react.js"></script>
+    <script src="./vendor/react-dom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Caveat+Brush&amp;family=Great+Vibes&amp;family=Itim&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+          }
+          a,
+          button {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: rgba(125, 90, 51, 0.18);
+          }
+          h1,
+          h2,
+          h3 {
+            text-wrap: balance;
+            overflow-wrap: anywhere;
+          }
+          p {
+            overflow-wrap: break-word;
+          }
+          a {
+            color: #7d5a33;
+          }
+          @media (hover: hover) {
+            a:hover {
+              color: #3e3a36;
+            }
+          }
+          a,
+          button,
+          input,
+          select,
+          textarea {
+            transition:
+              background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              filter 0.2s ease;
+          }
+          a:focus-visible,
+          button:focus-visible,
+          input:focus-visible,
+          select:focus-visible,
+          textarea:focus-visible {
+            outline: 3px solid #7d5a33;
+            outline-offset: 3px;
+          }
+          .btn {
+            cursor: pointer;
+          }
+          .navscroll {
+            scrollbar-width: none;
+            overscroll-behavior-x: contain;
+          }
+          .navscroll::-webkit-scrollbar {
+            display: none;
+          }
+          .gallery-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 20px 10px 24px;
+            overscroll-behavior-x: contain;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+          }
+          .gallery-scroll::-webkit-scrollbar {
+            display: none;
+          }
+          .gallery-slide {
+            flex: 0 0 78%;
+            max-width: 300px;
+            box-sizing: border-box;
+            scroll-snap-align: center;
+          }
+          .gallery-photo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+          .gallery-preview-trigger {
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: zoom-in;
+          }
+          .gallery-preview-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+            background: rgba(24, 21, 18, 0.94);
+          }
+          .gallery-preview-image {
+            display: block;
+            max-width: 100%;
+            max-height: calc(100vh - 48px);
+            max-height: calc(100dvh - 48px);
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+          }
+          @media (prefers-reduced-motion: no-preference) {
+            @keyframes aos-up {
+              from {
+                opacity: 0;
+                translate: 0 36px;
+              }
+              to {
+                opacity: 1;
+                translate: 0 0;
+              }
+            }
+            @keyframes aos-zoom {
+              from {
+                opacity: 0;
+                scale: 0.88;
+              }
+              to {
+                opacity: 1;
+                scale: 1;
+              }
+            }
+            @keyframes aos-left {
+              from {
+                opacity: 0;
+                translate: -48px 0;
+              }
+              to {
+                opacity: 1;
+                translate: 0 0;
+              }
+            }
+            @keyframes aos-right {
+              from {
+                opacity: 0;
+                translate: 48px 0;
+              }
+              to {
+                opacity: 1;
+                translate: 0 0;
+              }
+            }
+            @keyframes aos-intro {
+              from {
+                opacity: 0;
+                translate: 0 24px;
+              }
+              to {
+                opacity: 1;
+                translate: 0 0;
+              }
+            }
+            #opening > *:not([aria-hidden="true"]) {
+              animation: aos-intro 1s cubic-bezier(0.22, 0.7, 0.25, 1) both;
+            }
+            #opening > :nth-child(2) {
+              animation-delay: 0.05s;
+            }
+            #opening > :nth-child(3) {
+              animation-delay: 0.15s;
+            }
+            #opening > :nth-child(4) {
+              animation-delay: 0.3s;
+            }
+            #opening > :nth-child(5) {
+              animation-delay: 0.5s;
+            }
+            #opening > :nth-child(6) {
+              animation-delay: 0.65s;
+            }
+            #opening > :nth-child(7) {
+              animation-delay: 0.8s;
+            }
+            #opening > :nth-child(8) {
+              animation-delay: 0.95s;
+            }
+            #opening > :nth-child(9) {
+              animation-delay: 1.05s;
+            }
+            @keyframes aos-fade {
+              from {
+                opacity: 0;
+              }
+              to {
+                opacity: 1;
+              }
+            }
+            #content {
+              animation: aos-fade 0.8s ease both;
+            }
+            @supports (animation-timeline: view()) {
+              section:not(#opening):not(#gallery) > * {
+                animation: aos-up linear both;
+                animation-timeline: view();
+                animation-range: entry 0px entry 120px;
+              }
+              section:not(#opening):not(#gallery) > [style*="rotate("],
+              #bride > div[style*="236px"] {
+                animation-name: aos-zoom;
+              }
+              #event > div:nth-of-type(2) {
+                animation-name: aos-left;
+              }
+              #event > div:nth-of-type(3) {
+                animation-name: aos-right;
+              }
+              #story > div:last-child {
+                animation: none;
+              }
+              #story > div:last-child > div {
+                animation: aos-up linear both;
+                animation-timeline: view();
+                animation-range: entry 0px entry 140px;
+              }
+            }
+          }
+          @media (hover: hover) {
+            .btn:hover {
+              filter: brightness(1.18);
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            a,
+            button,
+            input,
+            select,
+            textarea {
+              transition: none;
+            }
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          width: 100%;
+          background: #ddd6cb;
+          font-family: &quot;Itim&quot;, sans-serif;
+          color: #3e3a36;
+          box-sizing: border-box;
+        "
+      >
+        <div
+          style="
+            max-width: 480px;
+            margin: 0 auto;
+            background: #ebe7e1;
+            box-shadow: 0 0 40px rgba(62, 58, 54, 0.16);
+            overflow-x: clip;
+          "
+        >
+          <sc-if value="{{ notOpened }}" hint-placeholder-val="{{ true }}">
+            <!-- COVER -->
+            <section
+              id="opening"
+              style="
+                position: relative;
+                min-height: 100svh;
+                box-sizing: border-box;
+                justify-content: center;
+                padding: max(env(safe-area-inset-top), clamp(24px, 5svh, 44px))
+                  24px clamp(28px, 7svh, 64px);
+                text-align: center;
+                background: linear-gradient(
+                  115deg,
+                  #f1ede6 0%,
+                  #e9e4dc 42%,
+                  #f2eee8 100%
+                );
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              "
+            >
+              <p
+                style="
+                  margin: 14px 0 0;
+                  font-size: 16px;
+                  letter-spacing: 0.34em;
+                  color: #3e3a36;
+                "
+              >
+                The Wedding of
+              </p>
+
+              <div
+                style="
+                  position: relative;
+                  width: 100%;
+                  max-width: 340px;
+                  height: 262px;
+                  margin-top: 30px;
+                "
+              >
+                <svg
+                  aria-hidden="true"
+                  width="100%"
+                  height="80"
+                  viewBox="0 0 600 80"
+                  preserveAspectRatio="none"
+                  style="position: absolute; top: 20px; left: 0"
+                >
+                  <path
+                    d="M14 24 Q300 64 586 24"
+                    fill="none"
+                    stroke="#B79B7B"
+                    stroke-width="4.5"
+                  ></path>
+                  <path
+                    d="M14 24 Q300 64 586 24"
+                    fill="none"
+                    stroke="#8C6F50"
+                    stroke-width="4.5"
+                    stroke-dasharray="2 4"
+                  ></path>
+                </svg>
+
+                <div
+                  style="
+                    position: absolute;
+                    left: 6%;
+                    top: 52px;
+                    width: 28%;
+                    transform: rotate(-8deg);
+                    background: #fbfaf7;
+                    padding: 6px 6px 18px;
+                    box-sizing: border-box;
+                    box-shadow: 0 8px 14px rgba(62, 58, 54, 0.2);
+                  "
+                >
+                  <div
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      top: -12px;
+                      left: 50%;
+                      margin-left: -9px;
+                      width: 18px;
+                      height: 24px;
+                      background: #5b5651;
+                      border-radius: 3px;
+                    "
+                  ></div>
+                  <div
+                    role="img"
+                    aria-label="Foto dummy 1"
+                    style="
+                      aspect-ratio: 3 / 4;
+                      background: linear-gradient(
+                        160deg,
+                        #ddd3c5 0%,
+                        #bfb09b 100%
+                      );
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                  >
+                    <img src="assets/kiri.jpeg" width="85" />
+                  </div>
+                </div>
+                <div
+                  style="
+                    position: absolute;
+                    left: 36%;
+                    top: 62px;
+                    width: 28%;
+                    transform: rotate(-1deg);
+                    background: #fbfaf7;
+                    padding: 6px 6px 18px;
+                    box-sizing: border-box;
+                    box-shadow: 0 8px 14px rgba(62, 58, 54, 0.2);
+                  "
+                >
+                  <div
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      top: -12px;
+                      left: 50%;
+                      margin-left: -9px;
+                      width: 18px;
+                      height: 24px;
+                      background: #5b5651;
+                      border-radius: 3px;
+                    "
+                  ></div>
+                  <div
+                    role="img"
+                    aria-label="Foto dummy 2"
+                    style="
+                      aspect-ratio: 3 / 4;
+                      background: linear-gradient(
+                        160deg,
+                        #d5cab9 0%,
+                        #b7a68e 100%
+                      );
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                  >
+                    <img src="assets/tengah.jpeg" width="85" />
+                  </div>
+                </div>
+                <div
+                  style="
+                    position: absolute;
+                    left: 66%;
+                    top: 50px;
+                    width: 28%;
+                    transform: rotate(8deg);
+                    background: #fbfaf7;
+                    padding: 6px 6px 18px;
+                    box-sizing: border-box;
+                    box-shadow: 0 8px 14px rgba(62, 58, 54, 0.2);
+                  "
+                >
+                  <div
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      top: -12px;
+                      left: 50%;
+                      margin-left: -9px;
+                      width: 18px;
+                      height: 24px;
+                      background: #5b5651;
+                      border-radius: 3px;
+                    "
+                  ></div>
+                  <div
+                    role="img"
+                    aria-label="Foto dummy 3"
+                    style="
+                      aspect-ratio: 3 / 4;
+                      background: linear-gradient(
+                        160deg,
+                        #e0d6c8 0%,
+                        #c4b5a0 100%
+                      );
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                  >
+                    <img src="assets/kanan.jpeg" width="85" />
+                  </div>
+                </div>
+              </div>
+
+              <h1
+                style="
+                  margin: 14px 0 0;
+                  font-family: &quot;Caveat Brush&quot;, cursive;
+                  font-weight: 400;
+                  font-size: clamp(30px, 13vw, 54px);
+                  line-height: 1.1;
+                  color: #3e3a36;
+                "
+              >
+                Monika &amp; Jumardin
+              </h1>
+
+              <div
+                style="
+                  position: relative;
+                  margin-top: 22px;
+                  width: 290px;
+                  height: 46px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg
+                  aria-hidden="true"
+                  width="290"
+                  height="46"
+                  viewBox="0 0 290 46"
+                  style="position: absolute; top: 0; left: 0"
+                >
+                  <path
+                    d="M4 11 C40 5 92 13 146 8 S248 4 284 10 L279 23 L287 36 C240 42 184 35 128 40 S38 41 6 35 L11 23 Z"
+                    fill="#7D5A33"
+                  ></path>
+                </svg>
+                <span
+                  style="
+                    position: relative;
+                    font-size: 18px;
+                    color: #fbf7ee;
+                    letter-spacing: 0.02em;
+                  "
+                  >Rabu, 23 Desember 2026</span
+                >
+              </div>
+
+              <div
+                style="
+                  margin-top: 28px;
+                  padding: 16px 28px;
+                  background: #f6f2ec;
+                  border-radius: 22px;
+                  box-shadow: 0 6px 18px rgba(62, 58, 54, 0.1);
+                  width: 100%;
+                  max-width: 280px;
+                  box-sizing: border-box;
+                "
+              >
+                <p style="margin: 0; font-size: 14px; color: #5a534b">
+                  Kepada Yth.
+                </p>
+                <p
+                  style="
+                    margin: 4px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-size: 28px;
+                    line-height: 1.2;
+                    color: #3e3a36;
+                  "
+                >
+                  Asdar
+                </p>
+              </div>
+              <button
+                class="btn"
+                type="button"
+                onClick="{{ openInvite }}"
+                style="
+                  margin-top: 24px;
+                  border: none;
+                  font-family: &quot;Itim&quot;, sans-serif;
+                  min-height: 48px;
+                  padding: 0 32px;
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: #7d5a33;
+                  color: #fbf7ee;
+                  text-decoration: none;
+                  font-size: 16px;
+                  letter-spacing: 0.06em;
+                  border-radius: 999px;
+                "
+              >
+                Buka Undangan
+              </button>
+            </section>
+          </sc-if>
+
+          <sc-if value="{{ opened }}" hint-placeholder-val="{{ false }}">
+            <div id="content">
+              <!-- QUOTE -->
+              <section
+                id="quotes"
+                style="
+                  padding: 88px 28px 80px;
+                  text-align: center;
+                  background: #e9e5df;
+                "
+              >
+                <svg
+                  width="88"
+                  height="88"
+                  viewBox="0 0 84 84"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="42"
+                    cy="42"
+                    r="38"
+                    fill="#F6D58A"
+                    opacity="0.45"
+                  ></circle>
+                  <g transform="rotate(-12 42 42)">
+                    <rect
+                      x="22"
+                      y="14"
+                      width="40"
+                      height="54"
+                      rx="6"
+                      fill="#F2A93B"
+                    ></rect>
+                    <rect
+                      x="26"
+                      y="14"
+                      width="36"
+                      height="54"
+                      rx="6"
+                      fill="#F8C14E"
+                    ></rect>
+                    <circle cx="44" cy="40" r="10" fill="#FFF3C9"></circle>
+                    <circle cx="44" cy="40" r="5" fill="#F2A93B"></circle>
+                  </g>
+                </svg>
+                <h2
+                  style="
+                    margin: 12px 0 0;
+                    font-family: &quot;Itim&quot;, sans-serif;
+                    font-weight: 400;
+                    font-size: 28px;
+                    color: #3e3a36;
+                  "
+                >
+                  QS Az-Zariyat: 49
+                </h2>
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  style="
+                    margin: 28px 0 0;
+                    font-family: &quot;Aref Ruqaa&quot;, serif;
+                    font-size: 28px;
+                    line-height: 1.9;
+                    color: #7d5a33;
+                  "
+                >
+                  وَمِنْ كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ
+                  تَذَكَّرُونَ
+                </p>
+                <p
+                  style="
+                    margin: 24px 0 0;
+                    font-size: 16px;
+                    line-height: 1.8;
+                    color: #3e3a36;
+                  "
+                >
+                  "Dan segala sesuatu Kami ciptakan<br />berpasang-pasangan agar
+                  kamu<br />mengingat kebesaran Allah."
+                </p>
+              </section>
+
+              <!-- MEMPELAI -->
+              <section
+                id="bride"
+                style="
+                  padding: 64px 28px 72px;
+                  text-align: center;
+                  background: #ebe7e1;
+                "
+              >
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  style="
+                    margin: 0;
+                    font-family: &quot;Aref Ruqaa&quot;, serif;
+                    font-weight: 700;
+                    font-size: 38px;
+                    line-height: 1.6;
+                    color: #3e3a36;
+                  "
+                >
+                  بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </p>
+                <p
+                  style="
+                    margin: 12px 0 0;
+                    font-size: 15px;
+                    font-style: italic;
+                    color: #3e3a36;
+                  "
+                >
+                  Assalamu'alaikum Warahmatullahi Wabarakatuh
+                </p>
+                <p
+                  style="
+                    margin: 12px 0 0;
+                    font-size: 15px;
+                    line-height: 1.8;
+                    color: #3e3a36;
+                  "
+                >
+                  Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
+                  menyelenggarakan pernikahan putra-putri kami. Merupakan
+                  kebahagiaan dan kehormatan bagi kami apabila
+                  Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+                </p>
+
+                <div
+                  style="position: relative; width: 236px; margin: 44px auto 0"
+                >
+                  <div
+                    role="img"
+                    aria-label="Foto dummy mempelai wanita"
+                    style="
+                      width: 236px;
+                      height: 300px;
+                      box-sizing: border-box;
+                      border: 4px solid #fbfaf7;
+                      border-radius: 28px;
+                      background: linear-gradient(
+                        165deg,
+                        #ddd3c5 0%,
+                        #bfb09b 100%
+                      );
+                      box-shadow: 0 10px 24px rgba(62, 58, 54, 0.2);
+                      display: flex;
+                      overflow: hidden;
+                      flex-direction: column;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 8px;
+                      color: #4f4439;
+                    "
+                  >
+                    <img src="assets/webp/ika.webp" width="230" height="auto" />
+                  </div>
+
+                  <svg
+                    aria-hidden="true"
+                    width="70"
+                    height="70"
+                    viewBox="-30 -30 60 60"
+                    style="position: absolute; right: -24px; top: -18px"
+                  >
+                    <g fill="#E8B85C">
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(0)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(72)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(144)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(216)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(288)"
+                      ></ellipse>
+                    </g>
+                    <circle r="6" fill="#8A5A2B"></circle>
+                  </svg>
+                  <div
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      right: 6px;
+                      top: 22px;
+                      width: 48px;
+                      height: 16px;
+                      background: rgba(214, 186, 140, 0.8);
+                      transform: rotate(-24deg);
+                    "
+                  ></div>
+                </div>
+                <h2
+                  style="
+                    margin: 36px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-weight: 400;
+                    font-size: 42px;
+                    line-height: 1.1;
+                    color: #3e3a36;
+                  "
+                >
+                  Nur Monika
+                </h2>
+                <p
+                  style="
+                    margin: 10px 0 0;
+                    font-size: 15px;
+                    line-height: 1.7;
+                    color: #3e3a36;
+                  "
+                >
+                  Putri dari Bapak Kadir<br />dan Ibu Tenri
+                </p>
+
+                <div
+                  style="
+                    margin: 28px 0 8px;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                >
+                  <div style="flex: 1; height: 1px; background: #3e3a36"></div>
+                  <span
+                    style="
+                      font-family: &quot;Great Vibes&quot;, cursive;
+                      font-size: 64px;
+                      line-height: 1;
+                      color: #3e3a36;
+                    "
+                    >and</span
+                  >
+                  <div style="flex: 1; height: 1px; background: #3e3a36"></div>
+                </div>
+
+                <div
+                  id="groom"
+                  style="position: relative; width: 236px; margin: 28px auto 0"
+                >
+                  <div
+                    role="img"
+                    aria-label="Foto dummy mempelai pria"
+                    style="
+                      width: 236px;
+                      height: 300px;
+                      box-sizing: border-box;
+                      border: 4px solid #fbfaf7;
+                      border-radius: 28px;
+                      background: linear-gradient(
+                        165deg,
+                        #d5cab9 0%,
+                        #b7a68e 100%
+                      );
+                      box-shadow: 0 10px 24px rgba(62, 58, 54, 0.2);
+                      display: flex;
+                      overflow: hidden;
+                      flex-direction: column;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 8px;
+                      color: #4f4439;
+                    "
+                  >
+                    <img
+                      src="assets/webp/juma.webp"
+                      width="230"
+                      height="auto"
+                    />
+                  </div>
+                  <svg
+                    aria-hidden="true"
+                    width="70"
+                    height="70"
+                    viewBox="-30 -30 60 60"
+                    style="position: absolute; left: -26px; top: -14px"
+                  >
+                    <g fill="#E8B85C">
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(0)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(72)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(144)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(216)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(288)"
+                      ></ellipse>
+                    </g>
+                    <circle r="6" fill="#8A5A2B"></circle>
+                  </svg>
+
+                  <div
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      left: 4px;
+                      top: 18px;
+                      width: 48px;
+                      height: 16px;
+                      background: rgba(214, 186, 140, 0.8);
+                      transform: rotate(24deg);
+                    "
+                  ></div>
+                </div>
+                <h2
+                  style="
+                    margin: 36px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-weight: 400;
+                    font-size: 42px;
+                    line-height: 1.1;
+                    color: #3e3a36;
+                  "
+                >
+                  Muh. Jumardin
+                </h2>
+                <p
+                  style="
+                    margin: 10px 0 0;
+                    font-size: 15px;
+                    line-height: 1.7;
+                    color: #3e3a36;
+                  "
+                >
+                  Putra dari Bapak Gunawan<br />dan Ibu Almh. Darna
+                </p>
+              </section>
+
+              <!-- SAVE THE DATE -->
+              <section
+                style="
+                  padding: 64px 28px;
+                  text-align: center;
+                  background: #3e3a36;
+                "
+              >
+                <p
+                  style="
+                    margin: 0;
+                    font-size: 13px;
+                    letter-spacing: 0.26em;
+                    text-transform: uppercase;
+                    color: #e4d7bd;
+                  "
+                >
+                  Save the Date
+                </p>
+                <h2
+                  style="
+                    margin: 6px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-weight: 400;
+                    font-size: 42px;
+                    line-height: 1.1;
+                    color: #f6f2ec;
+                  "
+                >
+                  Rabu, 23 Desember 2026
+                </h2>
+                <p style="margin: 10px 0 0; font-size: 15px; color: #e4d7bd">
+                  Menghitung hari menuju hari bahagia kami
+                </p>
+                <div
+                  style="
+                    margin-top: 28px;
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 8px;
+                  "
+                >
+                  <sc-for
+                    list="{{ countdown }}"
+                    as="c"
+                    hint-placeholder-count="4"
+                  >
+                    <div
+                      style="
+                        background: rgba(246, 242, 236, 0.08);
+                        border: 1px solid rgba(228, 215, 189, 0.45);
+                        border-radius: 18px;
+                        padding: 16px 4px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-family: &quot;Caveat Brush&quot;, cursive;
+                          font-size: 36px;
+                          line-height: 1;
+                          color: #f6f2ec;
+                        "
+                      >
+                        {{ c.value }}
+                      </div>
+                      <div
+                        style="
+                          margin-top: 8px;
+                          font-size: 13px;
+                          letter-spacing: 0.1em;
+                          color: #e4d7bd;
+                        "
+                      >
+                        {{ c.label }}
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <a
+                  class="btn"
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan+Monika+%26+Jumardin&amp;dates=20261225T010000Z/20261225T070000Z"
+                  style="
+                    margin-top: 28px;
+                    min-height: 48px;
+                    padding: 0 28px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 1px solid #e4d7bd;
+                    color: #f6f2ec;
+                    text-decoration: none;
+                    font-size: 15px;
+                    letter-spacing: 0.06em;
+                    border-radius: 999px;
+                  "
+                  >Simpan ke Kalender</a
+                >
+              </section>
+
+              <!-- ACARA -->
+              <section
+                id="event"
+                style="
+                  padding: 64px 28px;
+                  text-align: center;
+                  background: #efebe5;
+                "
+              >
+                <p
+                  style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: {{accent}}"
+                >
+                  Rangkaian Acara
+                </p>
+                <h2
+                  style="
+                    margin: 6px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-weight: 400;
+                    font-size: 42px;
+                    line-height: 1.1;
+                  "
+                >
+                  Waktu &amp; Tempat
+                </h2>
+
+                <div
+                  style="
+                    margin-top: 32px;
+                    padding: 30px 22px;
+                    background: #f6f2ec;
+                    border-radius: 26px;
+                    box-shadow: 0 6px 18px rgba(62, 58, 54, 0.1);
+                  "
+                >
+                  <h3
+                    style="margin: 0; font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 36px; color: {{accent}}"
+                  >
+                    Akad & Resepsi
+                  </h3>
+                  <p style="margin: 10px 0 0; font-size: 18px">
+                    Sabtu, 23 Desember 2026
+                  </p>
+                  <p style="margin: 4px 0 0; font-size: 15px; color: #5a534b">
+                    Pukul 10.00 – Selesai WITA
+                  </p>
+                  <p
+                    style="
+                      margin: 14px 0 0;
+                      font-size: 15px;
+                      line-height: 1.7;
+                      color: #5a534b;
+                    "
+                  >
+                    <strong style="font-weight: 400; color: #3e3a36"
+                      >Desa bila rumpae</strong
+                    ><br />Kec. Sabbang paru, Kab. wajo, Sulawesi Selatan
+                  </p>
+                </div>
+
+                <div
+                  role="img"
+                  aria-label="Peta dummy lokasi acara"
+                  style="
+                    margin-top: 20px;
+                    width: 100%;
+                    height: 170px;
+                    border-radius: 26px;
+                    background: repeating-linear-gradient(
+                      45deg,
+                      #e4ded5 0 14px,
+                      #dad2c5 14px 28px
+                    );
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  <svg
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#4F4439"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"
+                    ></path>
+                    <circle cx="12" cy="10" r="2.4"></circle>
+                  </svg>
+                </div>
+                <a
+                  class="btn"
+                  href="https://maps.google.com/"
+                  style="
+                    margin-top: 20px;
+                    min-height: 48px;
+                    padding: 0 28px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: #7d5a33;
+                    color: #fbf7ee;
+                    text-decoration: none;
+                    font-size: 15px;
+                    letter-spacing: 0.06em;
+                    border-radius: 999px;
+                  "
+                  >Lihat Peta Lokasi</a
+                >
+              </section>
+
+              <!-- GALERI -->
+              <section
+                id="gallery"
+                style="
+                  padding: 64px 24px;
+                  text-align: center;
+                  background: #e9e5df;
+                "
+              >
+                <p
+                  style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: {{accent}}"
+                >
+                  Momen Bahagia
+                </p>
+                <h2
+                  style="
+                    margin: 6px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-weight: 400;
+                    font-size: 42px;
+                    line-height: 1.1;
+                  "
+                >
+                  Galeri Foto
+                </h2>
+                <p style="margin: 10px 0 0; font-size: 14px; color: #5a534b">
+                  Geser ke kiri atau kanan. Foto berganti otomatis.
+                </p>
+                <div
+                  id="gallery-carousel"
+                  class="gallery-scroll"
+                  role="region"
+                  aria-label="Galeri foto. Geser ke kiri atau kanan untuk melihat foto lainnya."
+                  tabindex="0"
+                >
+                  <sc-for
+                    list="{{ galleryPhotos }}"
+                    as="photo"
+                    hint-placeholder-count="15"
+                  >
+                    <div
+                      class="gallery-slide"
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-label="{{ photo.slideLabel }}"
+                      style="
+                        background: #fbfaf7;
+                        padding: 8px 8px 20px;
+                        box-shadow: 0 6px 14px rgba(62, 58, 54, 0.16);
+                      "
+                    >
+                      <div style="aspect-ratio: 4 / 5; overflow: hidden">
+                        <button
+                          type="button"
+                          class="gallery-preview-trigger"
+                          onClick="{{ openGalleryPreview }}"
+                          aria-label="{{ photo.buttonLabel }}"
+                        >
+                          <img
+                            class="gallery-photo"
+                            src="{{ photo.src }}"
+                            alt="{{ photo.alt }}"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <sc-if
+                  value="{{ galleryPreviewOpen }}"
+                  hint-placeholder-val="{{ false }}"
+                >
+                  <div
+                    class="gallery-preview-overlay"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Pratinjau foto"
+                    onClick="{{ closeGalleryPreview }}"
+                  >
+                    <button
+                      id="gallery-preview-close"
+                      type="button"
+                      onClick="{{ closeGalleryPreview }}"
+                      aria-label="Tutup pratinjau foto"
+                      style="
+                        position: absolute;
+                        top: max(16px, env(safe-area-inset-top));
+                        right: max(16px, env(safe-area-inset-right));
+                        width: 48px;
+                        height: 48px;
+                        border: 1px solid rgba(255, 255, 255, 0.6);
+                        border-radius: 50%;
+                        background: rgba(0, 0, 0, 0.35);
+                        color: #fff;
+                        font-size: 30px;
+                        line-height: 1;
+                        cursor: pointer;
+                      "
+                    >
+                      &times;
+                    </button>
+                    <div onClick="{{ stopGalleryPreviewClick }}">
+                      <img
+                        class="gallery-preview-image"
+                        src="{{ galleryPreviewSrc }}"
+                        alt="{{ galleryPreviewAlt }}"
+                      />
+                    </div>
+                  </div>
+                </sc-if>
+              </section>
+              <!-- HADIAH -->
+              <section
+                id="gift"
+                style="
+                  padding: 64px 28px;
+                  text-align: center;
+                  background: #e9e5df;
+                "
+              >
+                <p
+                  style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: {{accent}}"
+                >
+                  Wedding Gift
+                </p>
+                <h2
+                  style="
+                    margin: 6px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-weight: 400;
+                    font-size: 42px;
+                    line-height: 1.1;
+                  "
+                >
+                  Kirim Tanda Kasih
+                </h2>
+                <p
+                  style="
+                    margin: 14px 0 0;
+                    font-size: 15px;
+                    line-height: 1.75;
+                    color: #5a534b;
+                  "
+                >
+                  Kehadiran dan doa restu Anda sudah menjadi hadiah terindah.
+                  Namun bila ingin memberikan tanda kasih, dapat melalui
+                  rekening berikut.
+                </p>
+                <div
+                  style="
+                    margin-top: 28px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px;
+                  "
+                >
+                  <sc-for
+                    list="{{ accounts }}"
+                    as="acc"
+                    hint-placeholder-count="2"
+                  >
+                    <div
+                      style="
+                        padding: 24px 20px;
+                        background: #f6f2ec;
+                        border-radius: 26px;
+                        box-shadow: 0 6px 18px rgba(62, 58, 54, 0.1);
+                      "
+                    >
+                      <p
+                        style="margin: 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: {{accent}}"
+                      >
+                        {{ acc.bank }}
+                      </p>
+                      <p
+                        style="
+                          margin: 8px 0 0;
+                          font-family: &quot;Caveat Brush&quot;, cursive;
+                          font-size: 32px;
+                          letter-spacing: 0.04em;
+                        "
+                      >
+                        {{ acc.number }}
+                      </p>
+                      <p
+                        style="margin: 2px 0 0; font-size: 15px; color: #5a534b"
+                      >
+                        {{ acc.holder }}
+                      </p>
+                      <button
+                        class="btn"
+                        type="button"
+                        onClick="{{ acc.copy }}"
+                        style="
+                          margin-top: 16px;
+                          min-height: 44px;
+                          padding: 0 24px;
+                          border: 1px solid #7d5a33;
+                          border-radius: 999px;
+                          background: transparent;
+                          color: #3e3a36;
+                          font-family: &quot;Itim&quot;, sans-serif;
+                          font-size: 15px;
+                          letter-spacing: 0.04em;
+                          cursor: pointer;
+                        "
+                      >
+                        {{ acc.copyLabel }}
+                      </button>
+                    </div>
+                  </sc-for>
+                </div>
+              </section>
+              <!-- RSVP -->
+              <section
+                id="rsvp"
+                style="padding: 64px 28px; background: #ebe7e1"
+              >
+                <div style="text-align: center">
+                  <p
+                    style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: {{accent}}"
+                  >
+                    RSVP
+                  </p>
+                  <h2
+                    style="
+                      margin: 6px 0 0;
+                      font-family: &quot;Caveat Brush&quot;, cursive;
+                      font-weight: 400;
+                      font-size: 42px;
+                      line-height: 1.1;
+                    "
+                  >
+                    Konfirmasi Kehadiran
+                  </h2>
+                  <p
+                    style="
+                      margin: 12px 0 0;
+                      font-size: 15px;
+                      line-height: 1.75;
+                      color: #5a534b;
+                    "
+                  >
+                    Mohon konfirmasi kehadiran Anda sebelum 23 Desember 2026.
+                  </p>
+                </div>
+
+                <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+                  <div
+                    style="
+                      margin-top: 28px;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 18px;
+                    "
+                  >
+                    <div
+                      style="display: flex; flex-direction: column; gap: 6px"
+                    >
+                      <label
+                        for="rsvp-nama"
+                        style="font-size: 14px; color: #3e3a36"
+                        >Nama (wajib diisi)</label
+                      >
+                      <input
+                        id="rsvp-nama"
+                        type="text"
+                        value="{{ name }}"
+                        onChange="{{ setName }}"
+                        onBlur="{{ blurName }}"
+                        maxlength="120"
+                        aria-invalid="{{ nameInvalid }}"
+                        aria-describedby="rsvp-nama-error"
+                        placeholder="Nama lengkap Anda"
+                        style="{{ nameStyle }}"
+                      />
+                      <sc-if
+                        value="{{ showNameError }}"
+                        hint-placeholder-val="{{ false }}"
+                      >
+                        <p
+                          id="rsvp-nama-error"
+                          role="alert"
+                          style="margin: 0; font-size: 14px; color: #9b2c2c"
+                        >
+                          Mohon isi nama Anda agar kami tahu siapa yang hadir.
+                        </p>
+                      </sc-if>
+                    </div>
+                    <div
+                      style="display: flex; flex-direction: column; gap: 8px"
+                    >
+                      <span style="font-size: 14px; color: #3e3a36"
+                        >Kehadiran</span
+                      >
+                      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                        <sc-for
+                          list="{{ attendOptions }}"
+                          as="opt"
+                          hint-placeholder-count="3"
+                        >
+                          <button
+                            type="button"
+                            onClick="{{ opt.pick }}"
+                            aria-pressed="{{ opt.pressed }}"
+                            style="{{ opt.style }}"
+                          >
+                            {{ opt.label }}
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                    <div
+                      style="display: flex; flex-direction: column; gap: 6px"
+                    >
+                      <label
+                        for="rsvp-jumlah"
+                        style="font-size: 14px; color: #3e3a36"
+                        >Jumlah Tamu</label
+                      >
+                      <select
+                        id="rsvp-jumlah"
+                        value="{{ guestCount }}"
+                        onChange="{{ setGuestCount }}"
+                        style="
+                          min-height: 48px;
+                          padding: 0 16px;
+                          border: 1px solid #8f8374;
+                          border-radius: 16px;
+                          background: #f6f2ec;
+                          font-family: &quot;Itim&quot;, sans-serif;
+                          font-size: 16px;
+                          color: #3e3a36;
+                          box-sizing: border-box;
+                          width: 100%;
+                        "
+                      >
+                        <option value="1">1 orang</option>
+                        <option value="2">2 orang</option>
+                        <option value="3">3 orang</option>
+                        <option value="4">4 orang</option>
+                      </select>
+                    </div>
+                    <div
+                      style="display: flex; flex-direction: column; gap: 6px"
+                    >
+                      <label
+                        for="rsvp-ucapan"
+                        style="font-size: 14px; color: #3e3a36"
+                        >Ucapan &amp; Doa (opsional)</label
+                      >
+                      <textarea
+                        id="rsvp-ucapan"
+                        rows="4"
+                        value="{{ message }}"
+                        onChange="{{ setMessage }}"
+                        maxlength="1000"
+                        placeholder="Tulis ucapan untuk kedua mempelai"
+                        style="
+                          padding: 14px 16px;
+                          border: 1px solid #8f8374;
+                          border-radius: 16px;
+                          background: #f6f2ec;
+                          font-family: &quot;Itim&quot;, sans-serif;
+                          font-size: 16px;
+                          color: #3e3a36;
+                          box-sizing: border-box;
+                          width: 100%;
+                          resize: vertical;
+                        "
+                      ></textarea>
+                    </div>
+                    <sc-if
+                      value="{{ showSubmitError }}"
+                      hint-placeholder-val="{{ false }}"
+                    >
+                      <p
+                        role="alert"
+                        style="margin: 0; font-size: 14px; color: #9b2c2c"
+                      >
+                        {{ submitError }}
+                      </p>
+                    </sc-if>
+                    <button
+                      class="btn"
+                      type="button"
+                      onClick="{{ submit }}"
+                      disabled="{{ submitting }}"
+                      style="
+                        min-height: 52px;
+                        border: none;
+                        border-radius: 999px;
+                        background: #7d5a33;
+                        color: #fbf7ee;
+                        font-family: &quot;Itim&quot;, sans-serif;
+                        font-size: 16px;
+                        letter-spacing: 0.06em;
+                        cursor: pointer;
+                      "
+                    >
+                      {{ submitLabel }}
+                    </button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ isSent }}" hint-placeholder-val="{{ false }}">
+                  <div
+                    style="
+                      margin-top: 28px;
+                      padding: 36px 24px;
+                      text-align: center;
+                      background: #f6f2ec;
+                      border-radius: 26px;
+                      box-shadow: 0 6px 18px rgba(62, 58, 54, 0.1);
+                    "
+                  >
+                    <h3
+                      style="margin: 0; font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 38px; color: {{accent}}"
+                    >
+                      Terima Kasih
+                    </h3>
+                    <p
+                      style="
+                        margin: 12px 0 0;
+                        font-size: 15px;
+                        line-height: 1.75;
+                        color: #5a534b;
+                      "
+                    >
+                      Konfirmasi Anda berhasil kami terima. Jika Anda
+                      menyertakan ucapan, ucapan tersebut akan ditampilkan
+                      setelah berhasil dimuat.
+                    </p>
+                  </div>
+                </sc-if>
+              </section>
+
+              <!-- UCAPAN -->
+              <section
+                id="wishes"
+                style="padding: 64px 28px; background: #efebe5"
+              >
+                <div style="text-align: center">
+                  <p
+                    style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: {{accent}}"
+                  >
+                    Ucapan &amp; Doa
+                  </p>
+                </div>
+                <div
+                  style="
+                    margin-top: 28px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px;
+                  "
+                >
+                  <sc-if
+                    value="{{ loadingWishes }}"
+                    hint-placeholder-val="{{ false }}"
+                  >
+                    <p
+                      aria-live="polite"
+                      style="margin: 0; text-align: center; color: #5a534b"
+                    >
+                      Memuat ucapan...
+                    </p>
+                  </sc-if>
+                  <sc-if
+                    value="{{ showWishesError }}"
+                    hint-placeholder-val="{{ false }}"
+                  >
+                    <p
+                      role="alert"
+                      style="margin: 0; text-align: center; color: #9b2c2c"
+                    >
+                      {{ wishesError }}
+                    </p>
+                  </sc-if>
+                  <sc-if
+                    value="{{ wishesEmpty }}"
+                    hint-placeholder-val="{{ false }}"
+                  >
+                    <p style="margin: 0; text-align: center; color: #5a534b">
+                      Belum ada ucapan. Jadilah yang pertama mengirim doa.
+                    </p>
+                  </sc-if>
+                  <sc-for
+                    list="{{ wishes }}"
+                    as="wish"
+                    hint-placeholder-count="0"
+                  >
+                    <div
+                      style="
+                        padding: 20px;
+                        background: #f6f2ec;
+                        border-radius: 22px;
+                        box-shadow: 0 4px 12px rgba(62, 58, 54, 0.08);
+                      "
+                    >
+                      <p style="margin: 0; font-size: 16px">
+                        Dari: {{ wish.name }}
+                      </p>
+                      <p style="font-size: 15px; color: #5a534b">
+                        {{ wish.message }}
+                      </p>
+                    </div>
+                  </sc-for>
+                </div>
+              </section>
+
+              <!-- PENUTUP -->
+              <section
+                style="
+                  position: relative;
+                  padding: 72px 28px 60px;
+                  text-align: center;
+                  background: #e4ded5;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    width: 170px;
+                    margin: 0 auto;
+                    background: #fbfaf7;
+                    padding: 7px 7px 22px;
+                    box-sizing: border-box;
+                    transform: rotate(-3deg);
+                    box-shadow: 0 8px 16px rgba(62, 58, 54, 0.2);
+                  "
+                >
+                  <div
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      top: -10px;
+                      left: 50%;
+                      margin-left: -26px;
+                      width: 52px;
+                      height: 18px;
+                      background: rgba(214, 186, 140, 0.8);
+                    "
+                  ></div>
+                  <div
+                    role="img"
+                    aria-label="Foto dummy penutup"
+                    style="
+                      aspect-ratio: 4 / 5;
+                      background: linear-gradient(
+                        160deg,
+                        #ddd3c5 0%,
+                        #bfb09b 100%
+                      );
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                  >
+                    <svg
+                      width="30"
+                      height="30"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#4F4439"
+                      stroke-width="1.3"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <circle cx="9" cy="10" r="1.6"></circle>
+                      <path d="M3 17l5-4 4 3 3-2 6 4"></path>
+                    </svg>
+                  </div>
+                  <svg
+                    aria-hidden="true"
+                    width="64"
+                    height="64"
+                    viewBox="-30 -30 60 60"
+                    style="position: absolute; right: -26px; bottom: -18px"
+                  >
+                    <g fill="#E8B85C">
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(0)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(72)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(144)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(216)"
+                      ></ellipse>
+                      <ellipse
+                        cx="0"
+                        cy="-14"
+                        rx="8"
+                        ry="12"
+                        transform="rotate(288)"
+                      ></ellipse>
+                    </g>
+                    <circle r="6" fill="#8A5A2B"></circle>
+                  </svg>
+                </div>
+                <p
+                  style="
+                    margin: 32px 0 0;
+                    font-size: 15px;
+                    line-height: 1.8;
+                    color: #3e3a36;
+                  "
+                >
+                  Merupakan kebahagiaan dan kehormatan bagi kami apabila
+                  Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+                </p>
+                <p
+                  style="
+                    margin: 16px 0 0;
+                    font-size: 15px;
+                    font-style: italic;
+                    color: #3e3a36;
+                  "
+                >
+                  Wassalamu'alaikum Warahmatullahi Wabarakatuh
+                </p>
+                <h2
+                  style="
+                    margin: 20px 0 0;
+                    font-family: &quot;Caveat Brush&quot;, cursive;
+                    font-weight: 400;
+                    font-size: 50px;
+                    line-height: 1.1;
+                    color: #3e3a36;
+                  "
+                >
+                  Monika &amp; Jumardin
+                </h2>
+                <p
+                  style="
+                    margin: 10px 0 0;
+                    font-size: 14px;
+                    letter-spacing: 0.2em;
+                    color: #5a534b;
+                  "
+                ></p>
+                <p style="margin: 24px 0 0; font-size: 14px; color: #5a534b">
+                  Dengan penuh cinta, keluarga besar kedua mempelai
+                </p>
+              </section>
+
+              <!-- BOTTOM NAV -->
+              <nav
+                aria-label="Navigasi undangan"
+                style="
+                  position: sticky;
+                  bottom: 0;
+                  z-index: 30;
+                  background: #e4d7bd;
+                  border-top: 1px solid #cdba97;
+                  box-shadow: 0 -6px 18px rgba(62, 58, 54, 0.12);
+                  padding-bottom: env(safe-area-inset-bottom);
+                "
+              >
+                <button
+                  class="btn"
+                  type="button"
+                  onClick="{{ toggleMusic }}"
+                  aria-label="{{ musicLabel }}"
+                  aria-pressed="{{ musicOn }}"
+                  style="
+                    position: absolute;
+                    right: 12px;
+                    top: -60px;
+                    width: 48px;
+                    height: 48px;
+                    padding: 0;
+                    border-radius: 50%;
+                    border: 1px solid #cdba97;
+                    background: #fbfaf7;
+                    color: #5a3d1f;
+                    box-shadow: 0 4px 12px rgba(62, 58, 54, 0.2);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"
+                      fill="currentColor"
+                    ></path>
+                    <path d="{{ musicIconPath }}"></path>
+                  </svg>
+                </button>
+                <div
+                  class="navscroll"
+                  style="
+                    display: flex;
+                    gap: 4px;
+                    overflow-x: auto;
+                    padding: 8px 10px;
+                    scroll-snap-type: x proximity;
+                  "
+                >
+                  <a
+                    id="nav-quotes"
+                    href="#quotes"
+                    onClick="{{ navGo.quotes }}"
+                    aria-current="{{ navCur.quotes }}"
+                    style="{{ navStyle.quotes }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M7 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm1.5 5a1 1 0 0 0 0 2h7a1 1 0 0 0 0-2zm0 4.5a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2z"
+                      ></path></svg
+                    ><span>Quotes</span></a
+                  >
+                  <a
+                    id="nav-bride"
+                    href="#bride"
+                    onClick="{{ navGo.bride }}"
+                    aria-current="{{ navCur.bride }}"
+                    style="{{ navStyle.bride }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 7.2A4.5 4.5 0 0 0 4 10c0 5.8 8 11 8 11z"
+                      ></path>
+                      <path
+                        opacity="0.5"
+                        d="M12 7.2A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"
+                      ></path></svg
+                    ><span>Bride</span></a
+                  >
+                  <a
+                    id="nav-groom"
+                    href="#groom"
+                    onClick="{{ navGo.groom }}"
+                    aria-current="{{ navCur.groom }}"
+                    style="{{ navStyle.groom }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        opacity="0.5"
+                        d="M12 7.2A4.5 4.5 0 0 0 4 10c0 5.8 8 11 8 11z"
+                      ></path>
+                      <path
+                        d="M12 7.2A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"
+                      ></path></svg
+                    ><span>Groom</span></a
+                  >
+                  <a
+                    id="nav-event"
+                    href="#event"
+                    onClick="{{ navGo.event }}"
+                    aria-current="{{ navCur.event }}"
+                    style="{{ navStyle.event }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M7 2h2v2h6V2h2v2h1.5A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4H7zM5 10v8.5a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5V10z"
+                      ></path></svg
+                    ><span>Event</span></a
+                  >
+
+                  <a
+                    id="nav-gallery"
+                    href="#gallery"
+                    onClick="{{ navGo.gallery }}"
+                    aria-current="{{ navCur.gallery }}"
+                    style="{{ navStyle.gallery }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 18.5l4.5-5 3 3 3.5-4.5 3 3.5V19H5z"
+                      ></path></svg
+                    ><span>Gallery</span></a
+                  >
+                  <a
+                    id="nav-rsvp"
+                    href="#rsvp"
+                    onClick="{{ navGo.rsvp }}"
+                    aria-current="{{ navCur.rsvp }}"
+                    style="{{ navStyle.rsvp }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm1.2 2L12 12.2 18.8 7z"
+                      ></path></svg
+                    ><span>RSVP</span></a
+                  >
+                  <a
+                    id="nav-gift"
+                    href="#gift"
+                    onClick="{{ navGo.gift }}"
+                    aria-current="{{ navCur.gift }}"
+                    style="{{ navStyle.gift }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8h8v3H3zM13 8h8v3h-8zM4 12.5h7V21H5a1 1 0 0 1-1-1zM13 12.5h7V20a1 1 0 0 1-1 1h-6zM12 7C9 7 7 5.5 8 4s3 0 4 3zM12 7c3 0 5-1.5 4-3s-3 0-4 3z"
+                      ></path></svg
+                    ><span>Gift</span></a
+                  >
+                  <a
+                    id="nav-wishes"
+                    href="#wishes"
+                    onClick="{{ navGo.wishes }}"
+                    aria-current="{{ navCur.wishes }}"
+                    style="{{ navStyle.wishes }}"
+                    ><svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+                      ></path></svg
+                    ><span>Wishes</span></a
+                  >
+                </div>
+              </nav>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"accent":{"editor":"color","default":"#7D5A33","options":["#7D5A33","#8A5F55","#5F6B4A","#3E3A36"]},"musicUrl":{"editor":"text","default":""},"$preview":{"width":430,"height":8900}}'
+    >
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props);
+          this.state = { now: Date.now(), attend: 'hadir', guestCount: '1', message: '', sent: false, submitting: false, submitError: '', copied: '', name: '', error: false, active: 'opening', opened: false, playing: false, wishes: [], loadingWishes: true, wishesError: '', galleryPreviewSrc: '', galleryPreviewAlt: '' };
+          this.navIds = ['quotes', 'bride', 'groom', 'event', 'story', 'gallery', 'rsvp', 'gift', 'wishes'];
+        }
+        componentDidMount() {
+          this.loadWishes();
+          this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+          this.onScroll = () => {
+            if (this.raf) return;
+            this.raf = requestAnimationFrame(() => {
+              this.raf = 0;
+              try {
+                const line = window.innerHeight * 0.45;
+                let cur = this.navIds[0];
+                for (const id of this.navIds) {
+                  const el = document.getElementById(id);
+                  if (el && el.getBoundingClientRect().top <= line) cur = id;
+                }
+                if (cur !== this.state.active) this.setActive(cur);
+              } catch (e) {}
+            });
+          };
+          document.addEventListener('scroll', this.onScroll, true);
+          this.onVis = () => {
+            try {
+              if (document.hidden) {
+                if (this.state.playing) { this.resumeAfterHide = true; this.stopMusic(); }
+              } else if (this.resumeAfterHide) {
+                this.resumeAfterHide = false;
+                this.startMusic();
+              }
+            } catch (e) {}
+          };
+          document.addEventListener('visibilitychange', this.onVis);
+        }
+        getSupabaseClient() {
+          const projectUrl = 'https://lfcimgklgijgmgwhehgq.supabase.co';
+          const publishableKey = 'sb_publishable_WqEOWmls0Va6kp0QPbmYAg_nLSfMuvV';
+          if (projectUrl === 'YOUR_SUPABASE_URL' || publishableKey === 'YOUR_SUPABASE_ANON_KEY') {
+            throw new Error('Konfigurasi Supabase belum diisi.');
+          }
+          if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+            throw new Error('Supabase JavaScript client gagal dimuat.');
+          }
+          if (!this.supabaseClient) {
+            this.supabaseClient = window.supabase.createClient(projectUrl, publishableKey);
+          }
+          return this.supabaseClient;
+        }
+        async loadWishes() {
+          this.setState({ loadingWishes: true, wishesError: '' });
+          try {
+            const { data, error } = await this.getSupabaseClient().rpc('get_public_wishes');
+            if (error) throw error;
+            if (!Array.isArray(data)) throw new Error('Format data ucapan tidak valid.');
+            this.setState({ wishes: data, loadingWishes: false });
+          } catch (error) {
+            console.error('Gagal memuat ucapan:', error);
+            this.setState({
+              loadingWishes: false,
+              wishesError: 'Ucapan belum dapat dimuat. Periksa konfigurasi dan fungsi Supabase.'
+            });
+          }
+        }
+        async submit() {
+          const name = this.state.name.trim();
+          const message = this.state.message.trim();
+          const guestCount = Number(this.state.guestCount);
+          if (!name) {
+            this.setState({ error: true });
+            return;
+          }
+          if (name.length > 120 || message.length > 1000 || guestCount < 1 || guestCount > 4) {
+            this.setState({ submitError: 'Periksa kembali nama, jumlah tamu, dan panjang ucapan.' });
+            return;
+          }
+          this.setState({ error: false, submitting: true, submitError: '' });
+          try {
+            const { error } = await this.getSupabaseClient().rpc('submit_wedding_rsvp', {
+              p_name: name,
+              p_attendance: this.state.attend,
+              p_guest_count: guestCount,
+              p_message: message || null
+            });
+            if (error) throw error;
+            this.setState({ sent: true, submitting: false });
+            if (message) this.loadWishes();
+          } catch (error) {
+            console.error('Gagal mengirim RSVP:', error);
+            this.setState({
+              submitting: false,
+              submitError: 'Konfirmasi belum berhasil dikirim. Silakan coba lagi.'
+            });
+          }
+        }
+        openGalleryPreview(event) {
+          const image = event.currentTarget.querySelector('img');
+          if (!image) return;
+          this.galleryPreviewTrigger = event.currentTarget;
+          this.previousBodyOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          this.pauseGalleryAutoplay();
+          this.onGalleryPreviewKeyDown = (keyEvent) => {
+            if (keyEvent.key === 'Escape') {
+              this.closeGalleryPreview();
+            } else if (keyEvent.key === 'Tab') {
+              keyEvent.preventDefault();
+              const closeButton = document.getElementById('gallery-preview-close');
+              if (closeButton) closeButton.focus();
+            }
+          };
+          document.addEventListener('keydown', this.onGalleryPreviewKeyDown);
+          this.setState({
+            galleryPreviewSrc: image.currentSrc || image.src,
+            galleryPreviewAlt: image.alt
+          }, () => {
+            const closeButton = document.getElementById('gallery-preview-close');
+            if (closeButton) closeButton.focus();
+          });
+        }
+        stopGalleryPreviewClick(event) {
+          event.stopPropagation();
+        }
+        closeGalleryPreview(event) {
+          if (event) event.stopPropagation();
+          if (this.onGalleryPreviewKeyDown) {
+            document.removeEventListener('keydown', this.onGalleryPreviewKeyDown);
+            this.onGalleryPreviewKeyDown = null;
+          }
+          if (this.previousBodyOverflow !== undefined) {
+            document.body.style.overflow = this.previousBodyOverflow;
+            this.previousBodyOverflow = undefined;
+          }
+          const trigger = this.galleryPreviewTrigger;
+          this.galleryPreviewTrigger = null;
+          this.setState({
+            galleryPreviewSrc: '',
+            galleryPreviewAlt: ''
+          }, () => {
+            if (trigger && document.contains(trigger)) trigger.focus();
+            this.scheduleGalleryAutoplay();
+          });
+        }
+        openInvite() {
+          this.setState({ opened: true, active: 'quotes' });
+          this.startMusic();
+          setTimeout(() => {
+            try { window.scrollTo(0, 0); } catch (e) {}
+            this.startGalleryAutoplay();
+          }, 0);
+        }
+        startGalleryAutoplay() {
+          const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduceMotion || this.galleryCarousel) return;
+          const carousel = document.getElementById('gallery-carousel');
+          if (!carousel) return;
+          this.galleryCarousel = carousel;
+          this.onGalleryPointerDown = () => this.pauseGalleryAutoplay();
+          this.onGalleryPointerUp = (event) => {
+            if (event.pointerType === 'touch') this.scheduleGalleryAutoplay();
+          };
+          this.onGalleryMouseEnter = () => this.pauseGalleryAutoplay();
+          this.onGalleryMouseLeave = () => this.scheduleGalleryAutoplay();
+          this.onGalleryFocusIn = () => this.pauseGalleryAutoplay();
+          this.onGalleryFocusOut = (event) => {
+            if (!event.relatedTarget || !carousel.contains(event.relatedTarget)) {
+              this.scheduleGalleryAutoplay();
+            }
+          };
+          this.onGalleryVisibilityChange = () => {
+            if (document.hidden) this.pauseGalleryAutoplay();
+            else this.scheduleGalleryAutoplay();
+          };
+          carousel.addEventListener('pointerdown', this.onGalleryPointerDown);
+          carousel.addEventListener('pointerup', this.onGalleryPointerUp);
+          carousel.addEventListener('pointercancel', this.onGalleryPointerUp);
+          carousel.addEventListener('mouseenter', this.onGalleryMouseEnter);
+          carousel.addEventListener('mouseleave', this.onGalleryMouseLeave);
+          carousel.addEventListener('focusin', this.onGalleryFocusIn);
+          carousel.addEventListener('focusout', this.onGalleryFocusOut);
+          document.addEventListener('visibilitychange', this.onGalleryVisibilityChange);
+          this.scheduleGalleryAutoplay();
+        }
+        scheduleGalleryAutoplay() {
+          if (this.galleryAutoplayTimer || !this.galleryCarousel || document.hidden) return;
+          this.galleryAutoplayTimer = setInterval(() => {
+            const carousel = this.galleryCarousel;
+            if (!carousel || carousel.scrollWidth <= carousel.clientWidth) return;
+            const bounds = carousel.getBoundingClientRect();
+            if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+            const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 8;
+            const firstSlide = carousel.querySelector('.gallery-slide');
+            const step = firstSlide ? firstSlide.getBoundingClientRect().width + 16 : carousel.clientWidth;
+            carousel.scrollTo({
+              left: atEnd ? 0 : carousel.scrollLeft + step,
+              behavior: 'smooth'
+            });
+          }, 3000);
+        }
+        pauseGalleryAutoplay() {
+          if (!this.galleryAutoplayTimer) return;
+          clearInterval(this.galleryAutoplayTimer);
+          this.galleryAutoplayTimer = null;
+        }
+        startMusic() {
+          try {
+            const url = String(this.props.musicUrl || '').trim();
+            if (url) {
+              if (!this.audio) { this.audio = new Audio(url); this.audio.loop = true; this.audio.volume = 0.6; }
+              const p = this.audio.play();
+              if (p && p.catch) p.catch(() => this.setState({ playing: false }));
+              this.setState({ playing: true });
+              return;
+            }
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!this.ctx) {
+              this.ctx = new AC();
+              this.master = this.ctx.createGain();
+              this.master.gain.value = 0.18;
+              this.master.connect(this.ctx.destination);
+              this.step = 0;
+              this.nextTime = 0;
+            }
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            this.nextTime = Math.max(this.nextTime, this.ctx.currentTime + 0.1);
+            if (!this.musicTimer) this.musicTimer = setInterval(() => this.pump(), 200);
+            this.pump();
+            this.setState({ playing: true });
+          } catch (e) {}
+        }
+        stopMusic() {
+          try {
+            if (this.audio) this.audio.pause();
+            if (this.musicTimer) { clearInterval(this.musicTimer); this.musicTimer = null; }
+            if (this.ctx && this.ctx.state === 'running') this.ctx.suspend();
+          } catch (e) {}
+          this.setState({ playing: false });
+        }
+        pump() {
+          const ctx = this.ctx;
+          if (!ctx) return;
+          while (this.nextTime < ctx.currentTime + 0.8) {
+            this.playStep(this.step, this.nextTime);
+            this.step = (this.step + 1) % 64;
+            this.nextTime += 0.4;
+          }
+        }
+        playStep(step, t) {
+          const chords = [
+            [293.66, 369.99, 440, 587.33],
+            [220, 277.18, 329.63, 440],
+            [246.94, 293.66, 369.99, 493.88],
+            [185, 220, 277.18, 369.99],
+            [196, 246.94, 293.66, 392],
+            [293.66, 369.99, 440, 587.33],
+            [196, 246.94, 293.66, 392],
+            [220, 277.18, 329.63, 440]
+          ];
+          const pattern = [0, 1, 2, 3, 2, 1, 2, 3];
+          const chord = chords[Math.floor(step / 8)];
+          const i = step % 8;
+          this.tone(chord[pattern[i]], t, 1.6, 0.55);
+          if (i === 0) this.tone(chord[0] / 2, t, 2.8, 0.7);
+          if (i === 4) this.tone(chord[2] * 2, t, 1.2, 0.25);
+        }
+        tone(freq, t, dur, vol) {
+          const ctx = this.ctx;
+          const o = ctx.createOscillator();
+          const o2 = ctx.createOscillator();
+          const g = ctx.createGain();
+          const g2 = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = freq;
+          o2.type = 'sine'; o2.frequency.value = freq * 2;
+          g2.gain.value = 0.25;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g); o2.connect(g2); g2.connect(g); g.connect(this.master);
+          o.start(t); o2.start(t);
+          o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+        }
+        setActive(id) {
+          this.setState({ active: id });
+          try {
+            const el = document.getElementById('nav-' + id);
+            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+          } catch (e) {}
+        }
+        componentWillUnmount() {
+          if (this.timer) clearInterval(this.timer);
+          if (this.onScroll) document.removeEventListener('scroll', this.onScroll, true);
+          if (this.onVis) document.removeEventListener('visibilitychange', this.onVis);
+          this.pauseGalleryAutoplay();
+          if (this.galleryCarousel) {
+            this.galleryCarousel.removeEventListener('pointerdown', this.onGalleryPointerDown);
+            this.galleryCarousel.removeEventListener('pointerup', this.onGalleryPointerUp);
+            this.galleryCarousel.removeEventListener('pointercancel', this.onGalleryPointerUp);
+            this.galleryCarousel.removeEventListener('mouseenter', this.onGalleryMouseEnter);
+            this.galleryCarousel.removeEventListener('mouseleave', this.onGalleryMouseLeave);
+            this.galleryCarousel.removeEventListener('focusin', this.onGalleryFocusIn);
+            this.galleryCarousel.removeEventListener('focusout', this.onGalleryFocusOut);
+          }
+          if (this.onGalleryVisibilityChange) {
+            document.removeEventListener('visibilitychange', this.onGalleryVisibilityChange);
+          }
+          if (this.onGalleryPreviewKeyDown) {
+            document.removeEventListener('keydown', this.onGalleryPreviewKeyDown);
+          }
+          if (this.previousBodyOverflow !== undefined) {
+            document.body.style.overflow = this.previousBodyOverflow;
+          }
+          try {
+            if (this.audio) this.audio.pause();
+            if (this.musicTimer) clearInterval(this.musicTimer);
+            if (this.ctx) this.ctx.close();
+          } catch (e) {}
+        }
+        renderVals() {
+          const s = this.state;
+          const target = new Date('2026-12-23T08:00:00+07:00').getTime();
+          let diff = Math.max(0, target - s.now);
+          const days = Math.floor(diff / 86400000); diff -= days * 86400000;
+          const hours = Math.floor(diff / 3600000); diff -= hours * 3600000;
+          const mins = Math.floor(diff / 60000); diff -= mins * 60000;
+          const secs = Math.floor(diff / 1000);
+          const pad = (n) => String(n).padStart(2, '0');
+          const countdown = [
+            { value: String(days), label: 'Hari' },
+            { value: pad(hours), label: 'Jam' },
+            { value: pad(mins), label: 'Menit' },
+            { value: pad(secs), label: 'Detik' }
+          ];
+          const gallerySources = [
+            { src: 'assets/1.jpeg', alt: 'Monika mengenakan pakaian adat Bugis.' },
+            { src: 'assets/2.jpeg', alt: 'Jumardin mengenakan pakaian adat Bugis.' },
+            { src: 'assets/3.jpeg', alt: 'Monika dan Jumardin duduk berdampingan.' },
+            { src: 'assets/4.jpeg', alt: 'Monika dan Jumardin berpose bersama.' },
+            { src: 'assets/5.jpeg', alt: 'Monika dan Jumardin dalam momen adat.' },
+            { src: 'assets/7.jpeg', alt: 'Detail atribut pakaian adat Bugis.' },
+            { src: 'assets/8.jpeg', alt: 'Monika berpose mengenakan pakaian adat.' },
+            { src: 'assets/9.jpeg', alt: 'Monika dan Jumardin berpose bersama.' },
+            { src: 'assets/10.jpeg', alt: 'Monika dan Jumardin dalam sesi foto.' },
+            { src: 'assets/11.jpeg', alt: 'Monika dan Jumardin duduk bersama.' },
+            { src: 'assets/12.jpeg', alt: 'Monika dan Jumardin berdiri bersama.' },
+            { src: 'assets/13.jpeg', alt: 'Monika dan Jumardin berpose dalam pakaian adat.' },
+            { src: 'assets/14.jpeg', alt: 'Monika dan Jumardin duduk berdampingan.' },
+            { src: 'assets/15.jpeg', alt: 'Jumardin berdiri di samping Monika.' },
+            { src: 'assets/16.jpeg', alt: 'Monika berdiri di belakang Jumardin.' }
+          ];
+          const galleryPhotos = gallerySources.map((photo, index) => ({
+            ...photo,
+            slideLabel: `Foto ${index + 1} dari ${gallerySources.length}`,
+            buttonLabel: `Perbesar foto ${index + 1}`
+          }));
+          const base = "min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: 'Itim', sans-serif; font-size: 16px; cursor: pointer; ";
+          const attendOptions = [
+            { id: 'hadir', label: 'Hadir' },
+            { id: 'tidak', label: 'Tidak Hadir' },
+            { id: 'ragu', label: 'Masih Ragu' }
+          ].map((o) => {
+            const on = s.attend === o.id;
+            return {
+              label: o.label,
+              pressed: on,
+              style: base + (on ? 'background: #7D5A33; color: #FBF7EE; border: 1px solid #7D5A33;' : 'background: transparent; color: #3E3A36; border: 1px solid #8F8374;'),
+              pick: () => this.setState({ attend: o.id })
+            };
+          });
+          const accounts = [
+            { id: 'dana', bank: 'Dana', number: '0823-4377-5441', holder: 'a.n. Muh Jumardin' },
+          ].map((a) => ({
+            bank: a.bank,
+            number: a.number,
+            holder: a.holder,
+            copyLabel: s.copied === a.id ? 'Tersalin' : 'Salin Nomor',
+            copy: () => {
+              try { navigator.clipboard.writeText(a.number.replace(/ /g, '')); } catch (e) {}
+              this.setState({ copied: a.id });
+            }
+          }));
+          const navBase = "flex: 0 0 auto; min-width: 64px; min-height: 56px; padding: 6px 10px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 20px; text-decoration: none; font-family: 'Itim', sans-serif; font-size: 13px; color: #5A3D1F; scroll-snap-align: center; ";
+          const navStyle = {};
+          const navGo = {};
+          const navCur = {};
+          this.navIds.forEach((id) => {
+            const on = s.active === id;
+            navStyle[id] = navBase + (on ? 'background: #FBFAF7; box-shadow: 0 2px 8px rgba(62, 58, 54, 0.14);' : 'background: transparent;');
+            navGo[id] = () => this.setActive(id);
+            navCur[id] = on ? 'location' : 'false';
+          });
+          return {
+            accent: this.props.accent ?? '#7D5A33',
+            countdown,
+            galleryPhotos,
+            attendOptions,
+            accounts,
+            navStyle,
+            navGo,
+            navCur,
+            opened: s.opened,
+            notOpened: !s.opened,
+            openInvite: () => this.openInvite(),
+            toggleMusic: () => (this.state.playing ? this.stopMusic() : this.startMusic()),
+            musicOn: s.playing,
+            musicLabel: s.playing ? 'Matikan musik' : 'Putar musik',
+            musicIconPath: s.playing ? 'M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12' : 'M16 9l5 6M21 9l-5 6',
+            isSent: s.sent,
+            notSent: !s.sent,
+            submitting: s.submitting,
+            submitLabel: s.submitting ? 'Mengirim...' : 'Kirim Konfirmasi',
+            showSubmitError: !!s.submitError,
+            submitError: s.submitError,
+            name: s.name,
+            guestCount: s.guestCount,
+            message: s.message,
+            wishes: s.wishes,
+            loadingWishes: s.loadingWishes,
+            showWishesError: !s.loadingWishes && !!s.wishesError,
+            wishesError: s.wishesError,
+            wishesEmpty: !s.loadingWishes && !s.wishesError && s.wishes.length === 0,
+            galleryPreviewOpen: !!s.galleryPreviewSrc,
+            galleryPreviewSrc: s.galleryPreviewSrc,
+            galleryPreviewAlt: s.galleryPreviewAlt,
+            openGalleryPreview: (e) => this.openGalleryPreview(e),
+            closeGalleryPreview: (e) => this.closeGalleryPreview(e),
+            stopGalleryPreviewClick: (e) => this.stopGalleryPreviewClick(e),
+            showNameError: s.error,
+            nameInvalid: s.error,
+            nameStyle: "min-height: 48px; padding: 0 16px; border-radius: 16px; background: #F6F2EC; font-family: 'Itim', sans-serif; font-size: 16px; color: #3E3A36; box-sizing: border-box; width: 100%; " + (s.error ? 'border: 2px solid #9B2C2C;' : 'border: 1px solid #8F8374;'),
+            setName: (e) => this.setState({ name: e.target.value, error: this.state.error && !e.target.value.trim() }),
+            setGuestCount: (e) => this.setState({ guestCount: e.target.value }),
+            setMessage: (e) => this.setState({ message: e.target.value }),
+            blurName: () => this.setState({ error: !this.state.name.trim() }),
+            submit: () => this.submit()
+          };
+        }
+      }
+    </script>
+  </body>
+</html>
