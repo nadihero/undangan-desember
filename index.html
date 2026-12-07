@@ -323,7 +323,7 @@
                   width: 100%;
                   max-width: 340px;
                   height: 262px;
-                  margin-top: 30px;
+                  margin-top: 5px;
                 "
               >
                 <svg
@@ -390,7 +390,7 @@
                       justify-content: center;
                     "
                   >
-                    <img src="assets/kiri.jpeg" width="85" />
+                    <img src="assets/1.jpeg" width="85" />
                   </div>
                 </div>
                 <div
@@ -478,7 +478,7 @@
                       justify-content: center;
                     "
                   >
-                    <img src="assets/kanan.jpeg" width="85" />
+                    <img src="assets/2.jpeg" width="85" />
                   </div>
                 </div>
               </div>
@@ -554,7 +554,7 @@
                     color: #3e3a36;
                   "
                 >
-                  Asdar
+                  {{ guestName }}
                 </p>
               </div>
               <button
@@ -1530,26 +1530,49 @@
                         style="font-size: 14px; color: #3e3a36"
                         >Ucapan &amp; Doa (opsional)</label
                       >
-                      <textarea
-                        id="rsvp-ucapan"
-                        rows="4"
-                        value="{{ message }}"
-                        onChange="{{ setMessage }}"
-                        maxlength="1000"
-                        placeholder="Tulis ucapan untuk kedua mempelai"
-                        style="
-                          padding: 14px 16px;
-                          border: 1px solid #8f8374;
-                          border-radius: 16px;
-                          background: #f6f2ec;
-                          font-family: &quot;Itim&quot;, sans-serif;
-                          font-size: 16px;
-                          color: #3e3a36;
-                          box-sizing: border-box;
-                          width: 100%;
-                          resize: vertical;
-                        "
-                      ></textarea>
+                      <div style="position: relative">
+                        <textarea
+                          id="rsvp-ucapan"
+                          rows="4"
+                          value="{{ message }}"
+                          onChange="{{ setMessage }}"
+                          maxlength="1000"
+                          placeholder="Tulis ucapan untuk kedua mempelai"
+                          style="
+                            padding: 48px 16px 14px;
+                            border: 1px solid #8f8374;
+                            border-radius: 16px;
+                            background: #f6f2ec;
+                            font-family: &quot;Itim&quot;, sans-serif;
+                            font-size: 16px;
+                            color: #3e3a36;
+                            box-sizing: border-box;
+                            width: 100%;
+                            resize: vertical;
+                          "
+                        ></textarea>
+                        <button
+                          type="button"
+                          onClick="{{ generateWish }}"
+                          aria-label="Isi ucapan dengan salah satu dari 10 template doa"
+                          style="
+                            position: absolute;
+                            top: 9px;
+                            right: 9px;
+                            min-height: 32px;
+                            padding: 0 12px;
+                            border: 1px solid #8f8374;
+                            border-radius: 999px;
+                            background: #fbfaf7;
+                            color: #7d5a33;
+                            font-family: &quot;Itim&quot;, sans-serif;
+                            font-size: 14px;
+                            cursor: pointer;
+                          "
+                        >
+                          Buat doa
+                        </button>
+                      </div>
                     </div>
                     <sc-if
                       value="{{ showSubmitError }}"
@@ -1734,23 +1757,12 @@
                         #bfb09b 100%
                       );
                       display: flex;
+                      overflow: hidden;
                       align-items: center;
                       justify-content: center;
                     "
                   >
-                    <svg
-                      width="30"
-                      height="30"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#4F4439"
-                      stroke-width="1.3"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                      <circle cx="9" cy="10" r="1.6"></circle>
-                      <path d="M3 17l5-4 4 3 3-2 6 4"></path>
-                    </svg>
+                    <img src="assets/9.jpeg" width="180" />
                   </div>
                   <svg
                     aria-hidden="true"
@@ -2081,8 +2093,23 @@
       class Component extends DCLogic {
         constructor(props) {
           super(props);
-          this.state = { now: Date.now(), attend: 'hadir', guestCount: '1', message: '', sent: false, submitting: false, submitError: '', copied: '', name: '', error: false, active: 'opening', opened: false, playing: false, wishes: [], loadingWishes: true, wishesError: '', galleryPreviewSrc: '', galleryPreviewAlt: '' };
+          this.state = { now: Date.now(), attend: 'hadir', guestCount: '1', message: '', sent: false, submitting: false, submitError: '', copied: '', name: this.getGuestNameFromUrl('to'), error: false, active: 'opening', opened: false, playing: false, wishes: [], loadingWishes: true, wishesError: '', galleryPreviewSrc: '', galleryPreviewAlt: '' };
           this.navIds = ['quotes', 'bride', 'groom', 'event', 'story', 'gallery', 'rsvp', 'gift', 'wishes'];
+        }
+        getGuestNameFromUrl(paramName) {
+          const value = new URLSearchParams(window.location.search).get(paramName);
+          if (!value) return '';
+          const normalized = value
+            .replace(/[\u0000-\u001f\u007f]/g, ' ')
+            .trim()
+            .replace(/\s+/g, ' ')
+            .slice(0, 80);
+          if (!normalized) return '';
+          return normalized
+            .toLowerCase()
+            .split(' ')
+            .map((word) => word.charAt(0).toLocaleUpperCase('id-ID') + word.slice(1))
+            .join(' ');
         }
         componentDidMount() {
           this.loadWishes();
@@ -2143,6 +2170,29 @@
               wishesError: 'Ucapan belum dapat dimuat. Periksa konfigurasi dan fungsi Supabase.'
             });
           }
+        }
+        generateWish() {
+          const templates = [
+            'Semoga Allah SWT menjadikan rumah tangga kalian penuh sakinah, mawaddah, dan rahmah.',
+            'Barakallahu laka wa baraka alaika wa jama’a bainakuma fii khair. Semoga selalu diberkahi dalam kebersamaan.',
+            'Selamat menempuh hidup baru. Semoga cinta dan kasih sayang kalian tumbuh semakin kuat setiap hari.',
+            'Semoga Allah senantiasa membimbing langkah kalian dan melimpahkan kebahagiaan dalam keluarga.',
+            'Semoga pernikahan ini menjadi awal perjalanan yang indah, penuh kesabaran, cinta, dan keberkahan.',
+            'Selamat berbahagia. Semoga kalian selalu saling menguatkan dalam suka maupun duka.',
+            'Semoga rumah tangga kalian dipenuhi kedamaian, rezeki yang berkah, dan kebahagiaan yang tak putus.',
+            'Doa terbaik untuk kedua mempelai. Semoga Allah menjaga cinta kalian hingga akhir hayat.',
+            'Semoga setiap hari bersama menjadi alasan untuk semakin bersyukur dan saling menyayangi.',
+            'Selamat atas pernikahannya. Semoga menjadi keluarga yang harmonis, bahagia, dan selalu dalam lindungan Allah.'
+          ];
+          const choices = templates.filter((template) => template !== this.state.message);
+          const message = choices[Math.floor(Math.random() * choices.length)];
+          this.setState({ message }, () => {
+            const textarea = document.getElementById('rsvp-ucapan');
+            if (textarea) {
+              textarea.focus();
+              textarea.setSelectionRange(message.length, message.length);
+            }
+          });
         }
         async submit() {
           const name = this.state.name.trim();
@@ -2401,6 +2451,9 @@
         }
         renderVals() {
           const s = this.state;
+          const guestName = this.getGuestNameFromUrl('to')
+            || this.getGuestNameFromUrl('nama')
+            || 'Tamu Undangan';
           const target = new Date('2026-12-23T08:00:00+07:00').getTime();
           let diff = Math.max(0, target - s.now);
           const days = Math.floor(diff / 86400000); diff -= days * 86400000;
@@ -2483,6 +2536,7 @@
             navCur,
             opened: s.opened,
             notOpened: !s.opened,
+            guestName,
             openInvite: () => this.openInvite(),
             toggleMusic: () => (this.state.playing ? this.stopMusic() : this.startMusic()),
             musicOn: s.playing,
@@ -2497,6 +2551,7 @@
             name: s.name,
             guestCount: s.guestCount,
             message: s.message,
+            generateWish: () => this.generateWish(),
             wishes: s.wishes,
             loadingWishes: s.loadingWishes,
             showWishesError: !s.loadingWishes && !!s.wishesError,

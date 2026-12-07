@@ -31,4 +31,21 @@ python -m http.server 8000
 Buka `http://localhost:8000`. Supabase JavaScript client dan Google Fonts
 memerlukan koneksi internet.
 
+## Nama tamu pada sampul
+
+Tambahkan parameter `to` pada URL undangan. Spasi dapat ditulis sebagai `+`;
+nama akan ditampilkan dengan huruf awal setiap kata kapital. Contoh:
+
+```text
+http://localhost:8000/index.html?to=Asdar+dan+Pasangan
+```
+
+Parameter `nama` juga didukung. Jika parameter kosong atau tidak disertakan,
+nilai dari `to` juga otomatis mengisi kolom nama pada formulir RSVP dan tetap
+bisa diedit. Jika tidak ada nama di URL, sampul menampilkan `Tamu Undangan`
+dan kolom nama RSVP tetap kosong.
+
+Pada formulir RSVP, tombol **Buat doa** mengisi area ucapan dengan salah satu
+dari 10 template yang dapat diedit sebelum dikirim.
+
 # undangan-desember
