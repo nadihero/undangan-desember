@@ -2342,7 +2342,7 @@
         }
         startMusic() {
           try {
-            const url = String(this.props.musicUrl || '').trim();
+            const url = String(this.props.musicUrl || './assets/sla.mp3').trim();
             if (url) {
               if (!this.audio) { this.audio = new Audio(url); this.audio.loop = true; this.audio.volume = 0.6; }
               const p = this.audio.play();
